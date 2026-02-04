@@ -1,10 +1,23 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { ConfigModule } from '@nestjs/config';
+import { UsersModule } from './user.module';
+import { UserOrmEntity } from './infrastructure/database/user.orm-entity';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
+
+    TypeOrmModule.forRoot({
+      type: 'postgres',
+      url: process.env.DATABASE_URL,
+      ssl: true,
+      autoLoadEntities: true,
+      synchronize: true, // apenas para estudo
+    }),
+
+    TypeOrmModule.forFeature([UserOrmEntity]),
+    UsersModule,
+  ],
 })
 export class AppModule {}
