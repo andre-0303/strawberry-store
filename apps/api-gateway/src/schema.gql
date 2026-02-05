@@ -1,0 +1,46 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Mutation {
+  confirmOrder(orderId: String!): Order!
+  createOrder(items: String!, userId: String!): Order!
+  createProduct(name: String!, price: Float!, stock: Float!): Product!
+  createUser(email: String!, name: String!): User!
+}
+
+type Order {
+  createdAt: String!
+  id: ID!
+  items: [OrderItem!]!
+  status: String!
+  total: Float!
+  userId: ID!
+}
+
+type OrderItem {
+  price: Float!
+  productId: ID!
+  quantity: Int!
+}
+
+type Product {
+  createdAt: String!
+  id: ID!
+  name: String!
+  price: Float!
+  stock: Int!
+}
+
+type Query {
+  ordersByUser(userId: String!): [Order!]!
+  products: [Product!]!
+  users: [User!]!
+}
+
+type User {
+  createdAt: String!
+  email: String!
+  id: ID!
+  name: String!
+}
